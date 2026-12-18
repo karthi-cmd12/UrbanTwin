@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urbantwin-backend"
+version = "0.1.0"
+description = "UrbanTwin smart city platform API"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115,<1.0", "uvicorn[standard]>=0.32,<1.0", "sqlalchemy>=2.0,<3.0", "psycopg[binary]>=3.2,<4.0", "pydantic-settings>=2.6,<3.0", "alembic>=1.14,<2.0", "GeoAlchemy2>=0.18,<1.0"]
+
+[project.scripts]
+urbantwin-geodata = "app.geospatial.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3,<9.0", "httpx>=0.27,<1.0", "ruff>=0.8,<1.0"]
+import = ["osmium>=4.4,<5.0", "shapely>=2.0,<3.0"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

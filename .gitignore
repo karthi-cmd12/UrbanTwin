@@ -1,0 +1,41 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+postgres_data/
+/backend/data/geospatial/cache/
+
+# Local database files and backups
+backups/
+*.db
+*.sqlite
+*.sqlite3
+*.dump
+*.bak
+
+# Secrets and private keys
+*.pem
+*.key
+
+# Logs, coverage and local test artifacts
+*.log
+.coverage
+htmlcov/
+coverage/
+
+# Unapproved Chennai boundary candidate
+backend/data/geospatial/chennai/gcc_boundary_osm.geojson
